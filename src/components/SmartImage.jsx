@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { imageByKey } from "../data/images";
+import { asset } from "../utils/asset";
 
 export default function SmartImage({
   slot,
@@ -11,7 +12,11 @@ export default function SmartImage({
 }) {
   const info = imageByKey[slot] || { file: `${slot}.webp`, ratio: "1/1", width: 1000 };
   const base = info.file.replace(/\.(webp|jpg|png)$/i, "");
-  const candidates = [`/images/${base}.webp`, `/images/${base}.jpg`, `/images/${base}.png`];
+  const candidates = [
+    asset(`/images/${base}.webp`),
+    asset(`/images/${base}.jpg`),
+    asset(`/images/${base}.png`),
+  ];
   const [idx, setIdx] = useState(0);
   const [failed, setFailed] = useState(false);
   const ratio = info.ratio || "1/1";

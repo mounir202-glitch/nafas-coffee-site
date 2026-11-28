@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { asset } from "../utils/asset";
 
 export default function HeroMedia({ reducedMotion }) {
   const videoRef = useRef(null);
@@ -25,14 +26,14 @@ export default function HeroMedia({ reducedMotion }) {
           loop
           playsInline
           preload="auto"
-          poster="/images/hero-poster.webp"
+          poster={asset("/images/hero-poster.webp")}
           onError={() => setFailed(true)}
         >
-          <source src="/images/hero.mp4" type="video/mp4" />
+          <source src={asset("/images/hero.mp4")} type="video/mp4" />
         </video>
       ) : (
         <img
-          src="/images/hero-poster.webp"
+          src={asset("/images/hero-poster.webp")}
           alt=""
           className="absolute inset-0 h-full w-full object-cover"
         />

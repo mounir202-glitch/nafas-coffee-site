@@ -17,6 +17,7 @@ import { imageSlots } from "./data/images";
 import { menuCategories, menuItems } from "./data/menu";
 import { useStoredState } from "./hooks/useStoredState";
 import { formatPrice, getPickupSlots, isSlotOpen } from "./utils/format";
+import { asset } from "./utils/asset";
 
 const LANG_KEY = "nafas-lang";
 const CART_KEY = "nafas-cart";
@@ -416,8 +417,8 @@ function VideoBreak() {
     <section className="px-5 py-16 sm:px-8 sm:py-20">
       <div className="mx-auto max-w-7xl">
         <SectionVideo
-          src="/images/video-menu.mp4"
-          poster="/images/video-menu-poster.webp"
+          src={asset("/images/video-menu.mp4")}
+          poster={asset("/images/video-menu-poster.webp")}
           aspect="16 / 9"
           className="shadow-[0_30px_80px_-40px_rgba(43,31,24,0.45)]"
         />
@@ -872,8 +873,8 @@ function PhotoCheck({ lang, t }) {
     let alive = true;
     const check = async (s) => {
       const candidates = s.type === "video"
-        ? [`/images/${s.file.replace(/\.(mp4|webm)$/i, "")}.mp4`, `/images/${s.file.replace(/\.(mp4|webm)$/i, "")}.webm`]
-        : [`/images/${s.file.replace(/\.(webp|jpg|png)$/i, "")}.webp`, `/images/${s.file.replace(/\.(jpg|png)$/i, "")}.jpg`, `/images/${s.file.replace(/\.(jpg|png)$/i, "")}.png`];
+        ? [asset(`/images/${s.file.replace(/\.(mp4|webm)$/i, "")}.mp4`), asset(`/images/${s.file.replace(/\.(mp4|webm)$/i, "")}.webm`)]
+        : [asset(`/images/${s.file.replace(/\.(webp|jpg|png)$/i, "")}.webp`), asset(`/images/${s.file.replace(/\.(jpg|png)$/i, "")}.jpg`), asset(`/images/${s.file.replace(/\.(jpg|png)$/i, "")}.png`)];
       for (const src of candidates) {
         try {
           const res = await fetch(src, { method: "HEAD" });
