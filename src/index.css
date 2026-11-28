@@ -1,0 +1,91 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Noto+Kufi+Arabic:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #f6f0e6;
+  --color-oat: #eadfcf;
+  --color-latte: #c9b398;
+  --color-coffee: #5b3f2c;
+  --color-espresso: #2b1f18;
+  --color-ink: #141210;
+  --color-danger: #8b3a3a;
+  --font-en-display: "Instrument Serif", Georgia, serif;
+  --font-en-body: "Inter", system-ui, sans-serif;
+  --font-ar-display: "Noto Kufi Arabic", "Segoe UI", sans-serif;
+  --font-ar-body: "IBM Plex Sans Arabic", "Segoe UI", sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --bg: var(--color-cream);
+  --fg: var(--color-espresso);
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-en-body);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html[dir="rtl"] body {
+  font-family: var(--font-ar-body);
+}
+
+* {
+  border-color: var(--color-latte);
+}
+
+::selection {
+  background: rgba(91, 63, 44, 0.16);
+  color: var(--color-espresso);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-coffee);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  inset-inline-start: 1rem;
+  top: -4rem;
+  z-index: 100;
+  background: var(--color-espresso);
+  color: var(--color-cream);
+  padding: 0.75rem 1rem;
+  border-radius: 999px;
+  transition: top 180ms ease;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+.font-display {
+  font-family: var(--font-en-display);
+}
+html[dir="rtl"] .font-display {
+  font-family: var(--font-ar-display);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,7 @@
+﻿Placez ici les images du site Nafas.
+Formats acceptes: .webp (prioritaire), .jpg, .png
+Le site cherche automatiquement /images/<nom>.webp puis .jpg puis .png.
+
+Utilisez la page #photos en developpement pour voir les emplacements manquants.
+Lancez: npm run check-images
+Optimisez: npm run optimize-images
